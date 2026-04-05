@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriPop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:rgba(8,8,8,.86);
+      --text:#f7f4ef;
+      --muted:rgba(255,255,255,.92);
+      --line:rgba(255,255,255,.22);
+      --accent:#efc84d;
+      --button:#efc84d;
+      --button-text:#19130a;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+    body{
+      font-family:'Montserrat',system-ui,sans-serif;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(131,85,29,.12), transparent 20%),
+        radial-gradient(circle at 78% 64%, rgba(159,96,28,.08), transparent 22%),
+        radial-gradient(circle at 45% 38%, rgba(255,255,255,.03), transparent 1.6%) 0 0/54px 54px,
+        linear-gradient(180deg, #0e0d0d 0%, #090909 100%);
+    }
+    img{display:block;max-width:100%}
+    .hero-shot,.steps-shot{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    .faq-cta{
+      position:relative;
+      padding:72px 72px 48px;
+      background:
+        linear-gradient(rgba(8,8,8,.84), rgba(8,8,8,.84)),
+        url("assets/faq-reference.png") center top / cover no-repeat;
+    }
+    .faq-title{
+      margin:0 0 44px;
+      text-align:center;
+      font-family:'Alfa Slab One', serif;
+      font-size:82px;
+      line-height:1;
+      color:#fff;
+      letter-spacing:.2px;
+    }
+    .faq{
+      max-width:1840px;
+      margin:0 auto 92px;
+    }
+    .faq-item{
+      border-top:1px solid var(--line);
+    }
+    .faq-item:last-child{
+      border-bottom:1px solid var(--line);
+    }
+    .faq-button{
+      width:100%;
+      border:none;
+      background:transparent;
+      color:var(--text);
+      font:inherit;
+      display:grid;
+      grid-template-columns: 1fr auto;
+      align-items:center;
+      gap:24px;
+      padding:30px 8px 28px;
+      cursor:pointer;
+    }
+    .faq-question{
+      text-align:center;
+      font-size:31px;
+      line-height:1.35;
+      font-weight:600;
+    }
+    .faq-side{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      color:rgba(255,255,255,.74);
+      min-width:150px;
+      justify-content:flex-end;
+    }
+    .faq-label{
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+    .faq-chevron{
+      width:18px;
+      height:18px;
+      border-right:3px solid rgba(255,255,255,.46);
+      border-bottom:3px solid rgba(255,255,255,.46);
+      transform:rotate(45deg);
+      margin-top:-6px;
+      transition:transform .22s ease, margin-top .22s ease;
+      flex:0 0 auto;
+    }
+    .faq-item.open .faq-chevron{
+      transform:rotate(-135deg);
+      margin-top:6px;
+    }
+    .faq-answer{
+      display:none;
+      padding:0 180px 34px 0;
+    }
+    .faq-answer p{
+      margin:0;
+      max-width:1120px;
+      font-size:22px;
+      line-height:1.75;
+      color:var(--muted);
+    }
+    .faq-item.open .faq-answer{
+      display:block;
+    }
+
+    .partner{
+      max-width:1840px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:minmax(0,1.8fr) minmax(260px,420px);
+      gap:44px;
+      align-items:start;
+      min-height:520px;
+    }
+    .partner-title{
+      margin:0 0 28px;
+      font-family:'Alfa Slab One', serif;
+      font-size:54px;
+      line-height:1.04;
+      color:#fff;
+      max-width:720px;
+    }
+    .partner-copy{
+      margin:0 0 26px;
+      font-size:27px;
+      line-height:1.55;
+      color:var(--muted);
+      max-width:1200px;
+    }
+    .partner-button{
+      display:block;
+      width:100%;
+      max-width:1320px;
+      text-align:center;
+      text-decoration:none;
+      background:var(--button);
+      color:var(--button-text);
+      font-size:24px;
+      line-height:1.2;
+      border-radius:6px;
+      padding:16px 24px;
+      font-weight:500;
+    }
+    .partner-image{
+      width:100%;
+      max-width:360px;
+      justify-self:center;
+      margin-top:-12px;
+      filter:contrast(1.02) saturate(.98);
+    }
+
+    .footer{
+      margin-top:34px;
+      padding-top:34px;
+      border-top:1px solid rgba(255,255,255,.04);
+      max-width:1840px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .footer h3{
+      margin:0 0 18px;
+      font-size:26px;
+      line-height:1.2;
+      font-weight:700;
+      color:#fff;
+    }
+    .footer p{
+      margin:0 0 14px;
+      font-size:22px;
+      line-height:1.4;
+      color:var(--muted);
+    }
+
+    @media (max-width: 1200px){
+      .faq-cta{padding:48px 32px 36px}
+      .faq-title{font-size:54px}
+      .faq-question{font-size:24px}
+      .partner{grid-template-columns:1fr;gap:26px}
+      .partner-title{font-size:42px}
+      .partner-copy{font-size:22px}
+      .partner-button{max-width:none;font-size:22px}
+      .partner-image{max-width:300px}
+      .footer h3{font-size:22px}
+      .footer p{font-size:18px}
+      .faq-answer{padding-right:0}
+    }
+
+    @media (max-width: 720px){
+      .faq-cta{padding:34px 18px 26px}
+      .faq-title{font-size:38px;margin-bottom:24px}
+      .faq-button{padding:20px 0 18px;gap:12px}
+      .faq-question{font-size:17px;text-align:left}
+      .faq-side{min-width:auto;gap:8px}
+      .faq-label{font-size:10px}
+      .faq-chevron{width:12px;height:12px;border-right-width:2px;border-bottom-width:2px}
+      .faq-answer{padding:0 0 18px}
+      .faq-answer p{font-size:16px;line-height:1.7}
+      .partner-title{font-size:30px;margin-bottom:14px}
+      .partner-copy{font-size:16px;margin-bottom:16px}
+      .partner-button{font-size:18px;padding:13px 16px}
+      .partner-image{max-width:240px}
+      .footer{margin-top:20px;padding-top:22px}
+      .footer h3{font-size:18px}
+      .footer p{font-size:16px;margin-bottom:10px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="hero-shot" src="assets/hero-desktop.png" alt="NutriPop Hero" />
+    <img class="steps-shot" src="assets/steps-cards.png" alt="NutriPop Schritte und Standorte" />
+
+    <section class="faq-cta">
+      <h2 class="faq-title">Häufige Fragen</h2>
+
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-button" type="button" aria-expanded="false">
+            <span class="faq-question">Kostet der Automat etwas?</span>
+            <span class="faq-side">
+              <span class="faq-label">Show more</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p>Nein, die Installation und Wartung der Snackautomaten sind für Standortpartner kostenlos.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-button" type="button" aria-expanded="false">
+            <span class="faq-question">Wer kümmert sich um die Befüllung?</span>
+            <span class="faq-side">
+              <span class="faq-label">Show more</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p>Unser Team übernimmt Wartung, Nachfüllung und Pflege.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-button" type="button" aria-expanded="false">
+            <span class="faq-question">Welche Produkte gibt es?</span>
+            <span class="faq-side">
+              <span class="faq-label">Show more</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p>Wir führen eine breite Auswahl von gesunden, nährstoffreichen Snacks und Getränken – ergänzt durch unique Produkte und besondere Snack-Highlights, die man nicht überall findet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner">
+        <div>
+          <h2 class="partner-title">Werden Sie Standortpartner</h2>
+          <p class="partner-copy">Sie haben einen Ort mit viel Publikumsverkehr oder Mitarbeitern? Dann bringen wir gesunde Snacks direkt zu Ihnen.</p>
+          <a class="partner-button" href="mailto:info@nutripop.de">Jetzt Standort anfragen</a>
+        </div>
+        <img class="partner-image" src="assets/hero.png" alt="NutriPop Automat" />
+      </div>
+
+      <footer class="footer">
+        <h3>Impressum</h3>
+        <p>NutriPop</p>
+        <p>Aachener Straße 689</p>
+        <p>50933 Köln</p>
+        <p>Tel: 0179 / 511 04 14</p>
+        <p>Mail: info@nutripop.de</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      const button = item.querySelector('.faq-button');
+      const label = item.querySelector('.faq-label');
+      button.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+        label.textContent = isOpen ? 'Show less' : 'Show more';
+      });
+    });
+  </script>
+</body>
+</html>
